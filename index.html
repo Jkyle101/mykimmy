@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050914">
+<title>For you, My Kimmy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="gallery.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body class="opening-active">
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="starfield" aria-hidden="true"></div><div id="scene" aria-hidden="true"></div><div class="final-sky" aria-hidden="true"><div class="final-moon"></div></div>
+<button class="sound" id="music-toggle" aria-label="Turn music on" aria-pressed="false"><span class="sound-icon" aria-hidden="true">&#9835;</span><span class="sound-label">SOUND OFF</span></button>
+<main>
+<section class="screen opening-screen" id="opening" aria-labelledby="opening-title">
+ <div class="opening-layout">
+  <div class="opening-copy">
+   <div class="opening-eyebrow"><span></span> A LITTLE UNIVERSE MADE JUST FOR YOU</div>
+   <h1 id="opening-title">Before the<br><em>night ends...</em></h1>
+   <p class="opening-lead">In a universe filled with countless stars, endless possibilities, and billions of people, somehow, life led me to you.</p>
+   <div class="opening-divider" aria-hidden="true"><span></span> &#10023; <span></span></div>
+   <div class="opening-letter">
+    <p>Tonight, let me take you somewhere special. Somewhere where every star holds a memory, every moment tells a story, and every little detail reminds me of you.</p>
+    <p>The moon has witnessed countless nights, but none quite like ours.</p>
+    <p>If the stars could speak, they would tell you about all the times I've thought of you.</p>
+    <p>Somewhere between the moon and the stars, there's a little universe that belongs only to us.</p>
+   </div>
+   <p class="opening-invitation">Tonight, I want to show it to you.</p>
+   <button class="begin-button" id="opening-start" type="button">ENTER OUR UNIVERSE <span aria-hidden="true">&#8599;</span></button>
+  </div>
+  <div class="opening-art" aria-hidden="true">
+   <div class="opening-orbit opening-orbit-outer"></div><div class="opening-orbit opening-orbit-inner"></div>
+   <div class="opening-moon"></div>
+   <span class="opening-spark spark-one">&#10022;</span><span class="opening-spark spark-two">&#10023;</span><span class="opening-spark spark-three">&#10023;</span>
+  </div>
+ </div>
+</section>
+<section class="screen" id="scene-1" aria-labelledby="title-1" hidden>
+ <div class="copy"><div class="eyebrow"><span>01</span><i></i> FOR YOU, MY KIMMY</div><h1 id="title-1">Under the<br><em>same sky.</em></h1><p class="quote">&ldquo;Whenever you look at the moon, remember that somewhere beneath the same sky, someone is thinking of you.&rdquo;</p><div class="signature"><span class="signature-line"></span> WITH ALL MY LOVE <span>&#9825;</span></div></div>
+ <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-label label-top">SOMEWHERE, UNDER THE SAME SKY</div><button class="moon-button" id="moon-start" aria-label="Tap the moon to begin"><span id="moon-canvas"></span></button><span class="art-star art-star-one">&#10023;</span><span class="art-star art-star-two">&#10022;</span><div class="moon-caption"><span class="caption-line"></span> TAP THE MOON TO BEGIN <span class="caption-line"></span></div><span class="orbit-label label-bottom">A LITTLE CLOSER TO YOU &middot; 01</span></div>
+</section>
+<section class="screen" id="scene-2" aria-labelledby="title-2" hidden>
+ <div class="copy"><div class="eyebrow"><span>02</span><i></i> A CONSTELLATION FOR YOU</div><h2 id="title-2">Written in<br><em>the stars.</em></h2><p class="quote">If I could put all the reasons I love you in the sky, there would never be a dark night.</p></div>
+ <div class="constellation art-panel"><div class="constellation-inner"><svg viewBox="0 0 500 440" aria-hidden="true"><path class="heart-guide" d="M250 130 C210 70 174 62 145 72 C90 80 64 126 70 181 C78 260 171 334 250 390 C329 334 422 260 430 181 C436 126 410 80 355 72 C326 62 290 70 250 130 Z"/><path class="heart-lit" pathLength="100" d="M250 130 C210 70 174 62 145 72 C90 80 64 126 70 181 C78 260 171 334 250 390 C329 334 422 260 430 181 C436 126 410 80 355 72 C326 62 290 70 250 130 Z"/><circle class="heart-spark" cx="250" cy="130" r="2.5"/></svg><button class="star-button s1" data-index="0" aria-pressed="false" aria-label="Discover star 1">✦</button><button class="star-button s2" data-index="1" aria-pressed="false" aria-label="Discover star 2">✦</button><button class="star-button s3" data-index="2" aria-pressed="false" aria-label="Discover star 3">✦</button><button class="star-button s4" data-index="3" aria-pressed="false" aria-label="Discover star 4">✦</button><button class="star-button s5" data-index="4" aria-pressed="false" aria-label="Discover star 5">✦</button></div><div class="art-instruction">✧ &nbsp; TAP EACH STAR TO CONNECT THE HEART &nbsp; ✧</div></div>
+<div class="scene-action"><div class="reason-box" aria-live="polite"><span>A LITTLE REASON</span><p id="reason-text">Each star holds a little piece of my heart. Tap them all to discover why.</p><small><b id="reason-count">0</b> / 5 STARS FOUND</small></div><button class="text-link" id="stars-next" hidden>CONTINUE OUR STORY <span>↗</span></button></div>
+</section>
+<section class="screen" id="scene-3" aria-labelledby="title-3" hidden>
+ <div class="copy"><div class="eyebrow"><span>03</span><i></i> THROUGH EVERY PHASE</div><h2 id="title-3">Every version<br><em>of you.</em></h2><p class="quote">“Just like the moon, you’ll go through different phases. And I’ll love you through every single one of them.”</p><div class="signature"><span class="signature-line"></span> TODAY, TOMORROW, ALWAYS <span>♡</span></div></div>
+ <div class="phase-card art-panel" id="phase-swipe"><div class="phase-kicker">THROUGH EVERY PHASE <span>✧</span></div><div class="phase-symbol" id="phase-symbol" role="img" aria-label="New Moon"></div><div class="phase-counter" id="phase-count">01 / 08</div><h3 id="phase-name">New Moon</h3><p id="phase-message">Every beautiful story begins somewhere. I’m glad mine led to you.</p><div class="phase-dots" aria-label="Choose a moon phase"><button type="button" class="phase-dot phase-dot-0 active" data-phase="0" aria-label="New Moon" aria-current="true"><span aria-hidden="true"></span></button><button type="button" class="phase-dot phase-dot-1" data-phase="1" aria-label="Waxing Crescent"><span aria-hidden="true"></span></button><button type="button" class="phase-dot phase-dot-2" data-phase="2" aria-label="First Quarter"><span aria-hidden="true"></span></button><button type="button" class="phase-dot phase-dot-3" data-phase="3" aria-label="Waxing Gibbous"><span aria-hidden="true"></span></button><button type="button" class="phase-dot phase-dot-4" data-phase="4" aria-label="Full Moon"><span aria-hidden="true"></span></button><button type="button" class="phase-dot phase-dot-5" data-phase="5" aria-label="Waning Gibbous"><span aria-hidden="true"></span></button><button type="button" class="phase-dot phase-dot-6" data-phase="6" aria-label="Last Quarter"><span aria-hidden="true"></span></button><button type="button" class="phase-dot phase-dot-7" data-phase="7" aria-label="Waning Crescent"><span aria-hidden="true"></span></button></div><div class="phase-controls"><button id="phase-prev">← &nbsp; PREVIOUS</button><button id="phase-next">NEXT PHASE &nbsp; →</button></div><small>SWIPE OR USE THE ARROWS TO EXPLORE</small></div>
+<div class="scene-action"><button class="text-link" id="phases-continue">CONTINUE OUR STORY <span>↗</span></button></div>
+</section>
+<section class="screen" id="scene-4" aria-labelledby="title-4" hidden>
+ <div class="copy"><div class="eyebrow"><span>04</span><i></i> CLOSE YOUR EYES &amp; WISH</div><h2 id="title-4">A wish upon<br><em>the moon.</em></h2><p class="quote">“If the moon could grant me one wish, it would be to share countless more beautiful moments with you.”</p><div class="signature"><span class="signature-line"></span> HERE’S TO ALL OUR TOMORROWS <span>♡</span></div></div>
+ <div class="wish-art art-panel"><div class="wish-glow"></div><button class="wish-moon" id="wish-moon" aria-label="Press and hold the moon to make a wish"></button><div class="hold-track"><div id="wish-progress"></div></div><div class="art-instruction">✧ &nbsp; PRESS &amp; HOLD THE MOON &nbsp; ✧</div><p>Let the sky fill with light.</p></div>
+<div class="scene-action"><button class="text-link" id="wish-next" hidden>OUR MEMORIES <span>↗</span></button></div>
+</section>
+<section class="screen memories-screen" id="scene-5" aria-labelledby="title-5" hidden>
+ <div class="memories-intro"><div class="eyebrow"><span>05</span><i></i> A UNIVERSE OF US</div><h2 id="title-5">Our little <em>infinity.</em></h2><p class="quote">A collection of moments, held close under the same sky.</p><div class="memories-scroll-hint"><span>SCROLL TO EXPLORE</span><i></i></div></div>
+ <div class="memories-field" aria-label="Our photo gallery">
+  <div class="memories-orbit memories-orbit-one" aria-hidden="true"></div><div class="memories-orbit memories-orbit-two" aria-hidden="true"></div>
+  <div class="memory-stars" aria-hidden="true">✦ <span>✧</span> ⋆ <span>✦</span> ✧</div>
+  <figure class="memory memory-1"><div class="memory-frame"><img src="ourimages/2b679ab3-e99f-4bf1-aa89-9bca057c1cf0.jpg" alt="A moment together, memory 1" loading="lazy"></div><figcaption>01 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-2"><div class="memory-frame"><img src="ourimages/2b76b8c4-3711-45c7-ab5c-c3bf8b4d698b.jpg" alt="A moment together, memory 2" loading="lazy"></div><figcaption>02 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-3"><div class="memory-frame"><img src="ourimages/3a097eb0-1d5e-42f6-a144-50ae2b6b0775.jpg" alt="A moment together, memory 3" loading="lazy"></div><figcaption>03 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-4"><div class="memory-frame"><img src="ourimages/8cfbfdeb-81e4-40a8-b265-05f50149c2ee.jpg" alt="A moment together, memory 4" loading="lazy"></div><figcaption>04 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-5"><div class="memory-frame"><img src="ourimages/9908fc2c-7807-4b22-8fb5-6bccc328a162.jpg" alt="A moment together, memory 5" loading="lazy"></div><figcaption>05 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-6"><div class="memory-frame"><img src="ourimages/9f2dda73-badb-4825-b03c-bc923f5401e0.jpg" alt="A moment together, memory 6" loading="lazy"></div><figcaption>06 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-7"><div class="memory-frame"><img src="ourimages/c11794d5-56e6-4382-b588-a6bf6c782c01.jpg" alt="A moment together, memory 7" loading="lazy"></div><figcaption>07 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-8"><div class="memory-frame"><img src="ourimages/c8194264-9b34-481f-aaf5-3f54228d9c64.jpg" alt="A moment together, memory 8" loading="lazy"></div><figcaption>08 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-9"><div class="memory-frame"><img src="ourimages/d2598029-af00-4de3-86fc-2563f8ea6395.jpg" alt="A moment together, memory 9" loading="lazy"></div><figcaption>09 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-10"><div class="memory-frame"><img src="ourimages/e393ac43-4c89-4d70-9dbc-5ad28a264879.jpg" alt="A moment together, memory 10" loading="lazy"></div><figcaption>10 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-11"><div class="memory-frame"><img src="ourimages/ec358854-fc08-4509-8356-5bdd1a90180f.jpg" alt="A moment together, memory 11" loading="lazy"></div><figcaption>11 <span>✧</span></figcaption></figure>
+  <figure class="memory memory-12"><div class="memory-frame"><img src="ourimages/fbba68ed-b413-4ae8-b9d7-e0a2eadec150.jpg" alt="A moment together, memory 12" loading="lazy"></div><figcaption>12 <span>✧</span></figcaption></figure>
+ </div>
+ <div class="memories-end"><span class="memories-end-star" aria-hidden="true">✧</span><p>And this is only the beginning.</p><button class="text-link" id="gallery-next">ONE LAST THING <span>↗</span></button></div>
+</section>
+<section class="screen final-screen" id="scene-6" aria-labelledby="title-6" hidden>
+ <div class="final-copy"><div class="eyebrow"><span>06</span><i></i> A LITTLE FOREVER</div><h2 id="title-6">Flowers from<br><em>the moon.</em></h2><p class="quote">“I couldn’t bring you the moon, so I brought you flowers made from its light.”</p></div><div class="final-action"><button class="text-link" id="bouquet-button">OPEN YOUR LETTER <span>↗</span></button></div><div class="bouquet-hint">✧ &nbsp; A BOUQUET THAT NEVER WILTS &nbsp; ✧<br><small>DRAG TO TURN THE FLOWERS</small></div>
+</section>
+</main>
+<div class="modal" id="letter-modal" hidden><div class="letter-paper" role="dialog" aria-modal="true" aria-labelledby="letter-title"><button id="close-letter" class="close-letter" aria-label="Close letter">×</button><div class="letter-symbol">✧</div><div class="eyebrow">A NOTE FROM MY HEART</div><h2 id="letter-title">My love,</h2><p>Under every sky and through every phase, I hope you always remember how deeply you are loved.</p><p>Thank you for being the light in my ordinary days and the magic in my favorite memories. Wherever life takes us, I’ll be grateful it led me to you.</p><p>Here’s to a thousand more moments together, and a love that keeps growing.</p><div class="letter-signoff">Always yours, <span>♡</span></div><button id="restart" class="text-link">EXPERIENCE IT AGAIN <span>↗</span></button></div></div>
+<iframe id="background-music" title="Soft background music" src="https://www.youtube.com/embed/v-PgmZpYr9k?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=v-PgmZpYr9k" allow="autoplay; encrypted-media" tabindex="-1"></iframe>
+<script type="module" src="moon.js"></script><script type="module" src="phase-moon.js"></script><script type="module" src="wish-moon.js"></script><script type="module" src="script.js"></script><script src="flow.js" defer></script><script src="gallery.js" defer></script><script src="music.js" defer></script>
+</body></html>
